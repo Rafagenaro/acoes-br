@@ -1,0 +1,240 @@
+# Pipeline ETL Financeiro com Databricks
+
+Pipeline completo de Engenharia de Dados desenvolvido com foco em processamento de dados financeiros do mercado brasileiro utilizando arquitetura Medalhão (Bronze, Silver e Gold) no ecossistema Databricks.
+
+---
+
+# Objetivo do Projeto
+
+Construir um pipeline moderno de Engenharia de Dados capaz de:
+
+- Realizar ingestão incremental de dados financeiros
+- Tratar e padronizar informações
+- Garantir qualidade dos dados
+- Calcular métricas analíticas
+- Automatizar execuções via Jobs
+- Aplicar boas práticas de Data Lakehouse
+
+---
+
+# Arquitetura do Projeto
+
+O pipeline foi desenvolvido seguindo o modelo **Medallion Architecture**, separando responsabilidades em três camadas:
+
+```text
+BRAPI API
+   │
+   ▼
+Bronze Layer
+   │
+   ▼
+Silver Layer
+   │
+   ▼
+Gold Layer
+   │
+   ▼
+Analytics / Consumo
+```
+
+---
+
+# Bronze Layer — Ingestão
+
+Responsável pela ingestão e armazenamento dos dados brutos vindos da API BRAPI.
+
+## Principais implementações
+
+- Ingestão incremental
+- Delta MERGE incremental
+- Particionamento por ticker
+- Rastreabilidade de execução
+- Armazenamento histórico bruto
+- Persistência em Delta Lake
+
+## Objetivos da camada
+
+- Histórico completo
+- Observabilidade
+- Auditabilidade
+- Baixo acoplamento
+
+---
+
+# Silver Layer — Tratamento e Padronização
+
+Responsável pela limpeza, padronização e enriquecimento dos dados.
+
+## Transformações realizadas
+
+- Cast de tipos
+- Tratamento de valores nulos
+- Deduplicação
+- Validações de consistência
+- Criação de flags de qualidade
+- Métricas derivadas
+
+## Resultado
+
+Entrega de dados confiáveis e consistentes para consumo analítico.
+
+---
+
+# Gold Layer — Analytics
+
+Camada responsável pelas métricas analíticas e indicadores financeiros.
+
+## Indicadores calculados
+
+- Média Móvel 7 períodos (MA7)
+- Média Móvel 20 períodos (MA20)
+- Média Móvel 30 períodos (MA30)
+- RSI (14 períodos)
+- Bollinger Bands
+- Volatilidade anualizada
+- Retorno acumulado
+- Ranking mensal de performance
+
+## Tecnologias aplicadas
+
+- Window Functions
+- Agregações analíticas
+- Processamento distribuído com Spark
+
+---
+
+# Data Quality
+
+Foi implementada uma camada completa de Data Quality em todas as etapas do pipeline.
+
+## DQ Bronze
+
+Monitoramento da ingestão:
+
+- Cobertura de ações
+- Nulls críticos
+- Duplicatas
+- Frescor dos dados
+
+## DQ Silver
+
+Validações de consistência:
+
+- Consistência OHLC
+- Ausência de duplicatas
+- Preços inválidos
+- Qualidade das transformações
+
+## DQ Gold
+
+Validação das métricas analíticas:
+
+- RSI válido
+- Bollinger consistente
+- Volatilidade válida
+- Ranking correto
+
+## Auditoria
+
+Todos os resultados das validações são armazenados em tabelas Delta para auditoria e rastreabilidade.
+
+---
+
+# Orquestração
+
+O pipeline foi automatizado utilizando **Databricks Jobs** com dependência entre tarefas.
+
+## Fluxo de execução
+
+```text
+1. Bronze
+2. DQ Bronze
+3. Silver
+4. DQ Silver
+5. Gold
+6. DQ Gold
+```
+
+## Regras de execução
+
+- Dependência entre tasks
+- Interrupção automática em falhas críticas
+- Monitoramento centralizado
+- Execução automatizada ponta a ponta
+
+---
+
+# Tecnologias Utilizadas
+
+- Databricks
+- PySpark
+- Delta Lake
+- Unity Catalog
+- Python
+- Spark SQL
+- Window Functions
+- Delta MERGE
+- Databricks Workflows / Jobs
+
+---
+
+# Conceitos Aplicados
+
+Durante o desenvolvimento foram aplicados conceitos importantes de Engenharia de Dados:
+
+- ETL / ELT
+- Arquitetura Medalhão
+- Data Lakehouse
+- Data Quality
+- Observabilidade
+- Processamento distribuído
+- Particionamento
+- Otimização Delta Lake
+- Governança de dados
+- Pipeline incremental
+
+---
+
+# Uso de IA no Projeto
+
+A IA foi utilizada como apoio técnico durante o desenvolvimento para:
+
+- Acelerar refatorações
+- Revisar lógica
+- Discutir arquitetura
+- Melhorar organização do código
+
+Todas as decisões técnicas, modelagem e implementação do pipeline foram estudadas e desenvolvidas manualmente.
+
+---
+
+# Resultado Final
+
+O projeto entrega um pipeline completo de Engenharia de Dados com:
+
+- Ingestão incremental
+- Processamento analítico
+- Monitoramento de qualidade
+- Automação ponta a ponta
+- Arquitetura escalável
+- Organização em camadas
+- Boas práticas de Data Lakehouse
+
+---
+
+# Possíveis Evoluções
+
+- Streaming com Structured Streaming
+- Dashboard em Power BI ou Databricks SQL
+- CI/CD com GitHub Actions
+- Testes automatizados
+- Monitoramento avançado
+- Deploy multiambiente
+- Integração com Airflow
+
+---
+
+# Autor
+
+Desenvolvido por Rafael.  
+Projeto de estudo e prática em Engenharia de Dados utilizando Databricks e tecnologias modernas de Data Lakehouse.
